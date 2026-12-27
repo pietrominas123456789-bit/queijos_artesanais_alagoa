@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administração - Queijos Artesanais</title>
+<style>
+body{font-family:Arial;background:#f5f0e8;padding:20px}
+.container{max-width:500px;margin:40px auto;background:white;padding:25px;border-radius:12px}
+input,button{width:100%;padding:13px;margin:8px 0;box-sizing:border-box}
+button{background:#70451f;color:white;border:0;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Painel Administrativo</h2>
+<div id="login">
+<input type="password" id="senha" placeholder="Senha">
+<button onclick="entrar()">Entrar</button>
+</div>
+<div id="painel" style="display:none">
+<h3>Editar informações</h3>
+<label>Preço tradicional inteiro</label>
+<input id="trad" placeholder="R$ 110">
+<label>Preço tradicional metade</label>
+<input id="tradmetade" placeholder="R$ 60">
+<label>Preço defumado inteiro</label>
+<input id="def" placeholder="R$ 120">
+<label>Preço defumado metade</label>
+<input id="defmetade" placeholder="R$ 65">
+<button onclick="salvar()">Salvar alterações</button>
+<p id="msg"></p>
+</div>
+</div>
+<script>
+function entrar(){
+if(document.getElementById('senha').value==='Carol@2009'){
+document.getElementById('login').style.display='none';
+document.getElementById('painel').style.display='block';
+}else alert('Senha incorreta');
+}
+function salvar(){
+localStorage.setItem('precos_queijos',JSON.stringify({
+trad:document.getElementById('trad').value,
+tradmetade:document.getElementById('tradmetade').value,
+def:document.getElementById('def').value,
+defmetade:document.getElementById('defmetade').value
+}));
+document.getElementById('msg').innerText='Preços salvos neste navegador!';
+}
+</script>
+</body>
+</html>
