@@ -7,22 +7,60 @@
 <title>Queijos Artesanais de Alagoa</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#faf6ed;color:#342719}
-header{background:#492d19;color:white;text-align:center;padding:35px 15px}
-header h1{font-family:Georgia,serif;font-size:30px}
-header p{color:#f2d9ad}
-main{max-width:950px;margin:auto;padding:25px}
-h2{text-align:center;color:#69431f}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-.card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0001;text-align:center;padding-bottom:20px}
-.card img{width:100%;height:220px;object-fit:cover;background:#eee}
-.card h3{font-family:Georgia,serif;font-size:23px}
-.price{font-size:19px;font-weight:bold;color:#82501f}
-button{border:0;border-radius:8px;padding:12px 18px;background:#70451f;color:white;font-weight:bold;cursor:pointer}
-.whatsapp{display:block;text-align:center;margin:30px auto;background:#287b43;color:white;padding:16px;border-radius:10px;text-decoration:none;max-width:300px;font-weight:bold}
-.admin{background:white;padding:20px;border-radius:12px;margin-top:40px}
-.admin input{width:100%;padding:11px;margin:7px 0 15px;border:1px solid #ccc;border-radius:7px}
-footer{text-align:center;background:#492d19;color:white;padding:25px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#faf6ed;
+ color:#342719;
+}
+header{
+ background:#492d19;
+ color:white;
+ text-align:center;
+ padding:35px 15px;
+}
+header h1{margin:0;font-size:30px}
+header p{color:#f2dfbb}
+main{max-width:950px;margin:auto;padding:25px 16px}
+.intro{text-align:center;margin-bottom:30px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:22px;
+}
+.product{
+ background:white;
+ border-radius:14px;
+ overflow:hidden;
+ box-shadow:0 3px 12px #00000012;
+ text-align:center;
+ padding-bottom:22px;
+}
+.product img{
+ width:100%;
+ height:230px;
+ object-fit:cover;
+}
+.product h2{color:#694322}
+.price{font-size:18px;line-height:1.9}
+button{
+ background:#47743d;
+ color:white;
+ border:0;
+ border-radius:9px;
+ padding:13px 20px;
+ font-size:16px;
+ cursor:pointer;
+}
+button:hover{background:#34572e}
+footer{
+ margin-top:40px;
+ background:#492d19;
+ color:white;
+ padding:25px;
+ text-align:center;
+}
+a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
@@ -33,76 +71,55 @@ footer{text-align:center;background:#492d19;color:white;padding:25px}
 </header>
 
 <main>
-<h2>Nossos Queijos</h2>
-<div class="products" id="products"></div>
+<section class="intro">
+<h2>Conheça nossos queijos</h2>
+<p>Produzidos artesanalmente em Alagoa-MG, com massa mais macia e suave.</p>
+</section>
 
-<a class="whatsapp" href="https://wa.me/5535998689048">
-Encomende pelo WhatsApp
-</a>
+<section class="products">
 
-<section class="admin">
-<h2>Painel administrativo</h2>
-<p>Edite os preços e as informações dos produtos nesta página.</p>
+<article class="product">
+<img src="https://placehold.co/600x400?text=Queijo+Tradicional"
+alt="Queijo parmesão tradicional">
+<h2>Tradicional</h2>
+<p>Queijo parmesão artesanal, de sabor marcante e textura suave.</p>
+<div class="price">
+<strong>Inteiro (1 kg): R$ 110,00</strong><br>
+<strong>Metade (500 g): R$ 60,00</strong>
+</div>
+<button onclick="pedir('Tradicional')">Encomendar</button>
+</article>
 
-<label>Preço do tradicional inteiro (R$)</label>
-<input id="t1" type="number" value="110">
+<article class="product">
+<img src="https://placehold.co/600x400?text=Queijo+Defumado"
+alt="Queijo parmesão defumado">
+<h2>Defumado</h2>
+<p>Queijo parmesão artesanal com sabor especial de defumação.</p>
+<div class="price">
+<strong>Inteiro (1 kg): R$ 120,00</strong><br>
+<strong>Metade (500 g): R$ 65,00</strong>
+</div>
+<button onclick="pedir('Defumado')">Encomendar</button>
+</article>
 
-<label>Preço do tradicional metade (R$)</label>
-<input id="t2" type="number" value="60">
-
-<label>Foto do tradicional (URL da imagem)</label>
-<input id="ti" placeholder="Cole o endereço da foto">
-
-<label>Preço do defumado inteiro (R$)</label>
-<input id="d1" type="number" value="120">
-
-<label>Preço do defumado metade (R$)</label>
-<input id="d2" type="number" value="65">
-
-<label>Foto do defumado (URL da imagem)</label>
-<input id="di" placeholder="Cole o endereço da foto">
-
-<button onclick="save()">Salvar alterações</button>
 </section>
 </main>
 
 <footer>
-Queijos Artesanais de Alagoa - MG
+<h3>Faça sua encomenda!</h3>
+<p>Queijos Artesanais de Alagoa-MG</p>
+<p>WhatsApp: (35) 99868-9048</p>
 </footer>
 
 <script>
-const defaults={
-t1:110,t2:60,d1:120,d2:65,ti:"",di:""
-};
-
-function load(){
-let data=JSON.parse(localStorage.getItem("queijos"))||defaults;
-for(let k in defaults)document.getElementById(k).value=data[k]??defaults[k];
-render(data);
+function pedir(produto){
+ const mensagem = encodeURIComponent(
+  "Olá! Gostaria de fazer uma encomenda do queijo " + produto + "."
+ );
+ window.open("https://wa.me/5535998689048?text="+mensagem,"_blank");
 }
-
-function save(){
-let data={};
-for(let k in defaults)data[k]=document.getElementById(k).value;
-localStorage.setItem("queijos",JSON.stringify(data));
-render(data);
-alert("Alterações salvas neste navegador!");
-}
-
-function render(data){
-const products=[
-{name:"Tradicional",price1:data.t1,price2:data.t2,img:data.ti},
-{name:"Defumado",price1:data.d1,price2:data.d2,img:data.di}
-];
-document.getElementById("products").innerHTML=products.map(p=>`
-<div class="card">
-<img src="${p.img||''}" alt="${p.name}" onerror="this.style.display='none'">
-<h3>Queijo ${p.name}</h3>
-<p class="price">Inteiro (1 kg): R$ ${Number(p.price1).toFixed(2)}</p>
-<p class="price">Metade (500 g): R$ ${Number(p.price2).toFixed(2)}</p>
-</div>`).join("");
-}
-load();
 </script>
+
 </body>
 </html>
+
